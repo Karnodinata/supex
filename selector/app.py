@@ -513,8 +513,13 @@ div.st-key-btn_switch_ui button:active {{
     display: block !important;
 }}
 
+.st-key-card_header h1 {{
+    padding: 0 !important;
+    margin: 0 !important;
+}}
+
 /* Keep logo + switcher row properly proportioned on all screens */
-.st-key-hdr_top_row > [data-testid="stHorizontalBlock"] {{
+.st-key-hdr_top_row [data-testid="stHorizontalBlock"] {{
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -522,14 +527,14 @@ div.st-key-btn_switch_ui button:active {{
     gap: 8px !important;
 }}
 
-.st-key-hdr_top_row > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {{
-    flex: 1 1 auto !important;
+.st-key-hdr_top_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {{
+    flex: 1 1 0% !important;
     width: auto !important;
-    min-width: 120px !important;
-    max-width: calc(100% - 54px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
 }}
 
-.st-key-hdr_top_row > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {{
+.st-key-hdr_top_row [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {{
     flex: 0 0 46px !important;
     width: 46px !important;
     min-width: 46px !important;
