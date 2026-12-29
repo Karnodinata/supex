@@ -490,41 +490,88 @@ div.st-key-btn_switch_ui button:active {{
     box-shadow: 1px 1px 0px {t["shadow_sm"]} !important;
 }}
 
+.ivo-logo-box {{
+    background: #FFFFFF;
+    border: 2px solid {t["outline"]};
+    border-radius: 8px;
+    box-shadow: 3px 3px 0px {t["shadow_sm"]};
+    height: 44px;
+    padding: 0 12px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}}
+
+.ivo-logo-img {{
+    max-height: 24px;
+    max-width: 100%;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+}}
+
 /* Mobile Responsive Adjustments */
 @media (max-width: 640px) {{
     .block-container {{
-        padding-top: 1rem !important;
+        padding-top: 0.85rem !important;
         padding-bottom: 2.5rem !important;
-        padding-left: 0.9rem !important;
-        padding-right: 0.9rem !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
     }}
 
     .st-key-card_header,
     .st-key-card_wilayah,
     .st-key-card_filter {{
-        padding: 16px !important;
-        margin-bottom: 16px !important;
+        padding: 14px !important;
+        margin-bottom: 14px !important;
     }}
 
     .st-key-card_header h1 {{
-        font-size: 19px !important;
+        font-size: 18px !important;
         line-height: 1.25 !important;
+    }}
+
+    .st-key-card_header svg {{
+        max-width: 180px !important;
     }}
 
     .st-key-card_header [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] {{
         flex-direction: row !important;
         flex-wrap: nowrap !important;
+        align-items: center !important;
         gap: 8px !important;
     }}
 
     .st-key-card_header [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {{
-        flex: 2.2 1 0% !important;
+        flex: 1 1 auto !important;
         min-width: 0 !important;
     }}
 
     .st-key-card_header [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {{
-        flex: 0 0 52px !important;
-        width: 52px !important;
+        flex: 0 0 42px !important;
+        width: 42px !important;
+    }}
+
+    .ivo-logo-box {{
+        height: 38px !important;
+        padding: 0 10px !important;
+    }}
+
+    .ivo-logo-img {{
+        max-height: 18px !important;
+    }}
+
+    div.st-key-btn_switch_ui button[data-testid="stBaseButton-secondary"],
+    div.st-key-btn_switch_ui button {{
+        height: 38px !important;
+        min-height: 38px !important;
+    }}
+
+    .engine-card {{
+        padding: 8px 12px !important;
     }}
 
     .brutal-status {{
@@ -553,10 +600,8 @@ if os.path.exists(LOGO_WEBP):
     with open(LOGO_WEBP, "rb") as _lf:
         _b64 = base64.b64encode(_lf.read()).decode("utf-8")
     logo_html = (
-        f'<div style="background: #FFFFFF; border: 2px solid {t["outline"]}; border-radius: 8px; '
-        f'box-shadow: 3px 3px 0px {t["shadow_sm"]}; height: 44px; padding: 0 12px; width: 100%; '
-        'box-sizing: border-box; display: flex; align-items: center; justify-content: center;">'
-        f'<img src="data:image/webp;base64,{_b64}" alt="ivosights" style="height: 24px; width: auto; display: block;">'
+        '<div class="ivo-logo-box">'
+        f'<img src="data:image/webp;base64,{_b64}" alt="ivosights" class="ivo-logo-img">'
         '</div>'
     )
 
