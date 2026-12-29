@@ -137,8 +137,16 @@ h1, h2, h3, h4, .font-headline, .font-label {{
     vertical-align: middle;
 }}
 
-header[data-testid="stHeader"] {{
-    background: transparent !important;
+header[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+.stAppDeployButton,
+#MainMenu,
+footer {{
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
 }}
 
 .block-container {{
