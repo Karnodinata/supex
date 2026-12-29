@@ -1,4 +1,4 @@
-# SUPEX - BPS Statistical PDF to Excel Real-Time Extractor
+# BPS Statistical PDF to Excel Real-Time Extractor
 
 SUPEX (Statistical Universal PDF Extractor) adalah sistem otomasi end-to-end berbasis Python untuk mengekstrak, membersihkan, dan menstandarisasi data tabel statistik dari ribuan publikasi PDF resmi Badan Pusat Statistik (BPS)—khususnya seri publikasi tahunan "Kecamatan Dalam Angka" dari 34 Provinsi di Indonesia—langsung ke dalam format spreadsheet Excel (.xlsx) per Kabupaten/Kota.
 
