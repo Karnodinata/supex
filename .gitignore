@@ -13,6 +13,7 @@ output_kabupaten/
 tes dulu/
 *.tmp
 *.parquet
+!selector/bps_data.parquet
 
 # IDE & Agent Settings
 .vscode/
