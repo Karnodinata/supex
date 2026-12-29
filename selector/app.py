@@ -505,12 +505,35 @@ div.st-key-btn_switch_ui button:active {{
 }}
 
 .ivo-logo-img {{
-    max-height: 24px;
-    max-width: 100%;
+    height: 22px !important;
+    max-height: 24px !important;
+    max-width: 100% !important;
     width: auto !important;
-    height: auto !important;
-    object-fit: contain;
-    display: block;
+    object-fit: contain !important;
+    display: block !important;
+}}
+
+/* Keep logo + switcher row properly proportioned on all screens */
+.st-key-hdr_top_row > [data-testid="stHorizontalBlock"] {{
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+}}
+
+.st-key-hdr_top_row > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {{
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 120px !important;
+    max-width: calc(100% - 54px) !important;
+}}
+
+.st-key-hdr_top_row > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {{
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
 }}
 
 /* Mobile Responsive Adjustments */
@@ -538,36 +561,20 @@ div.st-key-btn_switch_ui button:active {{
         max-width: 180px !important;
     }}
 
-    .st-key-card_header [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] {{
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        gap: 8px !important;
-    }}
-
-    .st-key-card_header [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {{
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-    }}
-
-    .st-key-card_header [data-testid="stHorizontalBlock"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {{
-        flex: 0 0 42px !important;
-        width: 42px !important;
-    }}
-
     .ivo-logo-box {{
-        height: 38px !important;
+        height: 40px !important;
         padding: 0 10px !important;
     }}
 
     .ivo-logo-img {{
-        max-height: 18px !important;
+        height: 18px !important;
+        max-height: 20px !important;
     }}
 
     div.st-key-btn_switch_ui button[data-testid="stBaseButton-secondary"],
     div.st-key-btn_switch_ui button {{
-        height: 38px !important;
-        min-height: 38px !important;
+        height: 40px !important;
+        min-height: 40px !important;
     }}
 
     .engine-card {{
@@ -629,13 +636,14 @@ with st.container(border=True, key="card_header"):
         """, unsafe_allow_html=True)
 
     with hdr_right:
-        top_logo, top_sw = st.columns([2.2, 1], vertical_alignment="top", gap="small")
-        with top_logo:
-            if logo_html:
-                st.markdown(f'<div style="margin: 0; padding: 0; line-height: 0;">{logo_html}</div>', unsafe_allow_html=True)
-        with top_sw:
-            btn_icon = ":material/light_mode:" if st.session_state["ui_mode"] == "ui1" else ":material/dark_mode:"
-            st.button("", icon=btn_icon, key="btn_switch_ui", on_click=toggle_ui_mode, help=t["next_label"], width="stretch")
+        with st.container(key="hdr_top_row"):
+            top_logo, top_sw = st.columns([3, 1], vertical_alignment="top", gap="small")
+            with top_logo:
+                if logo_html:
+                    st.markdown(f'<div style="margin: 0; padding: 0; line-height: 0;">{logo_html}</div>', unsafe_allow_html=True)
+            with top_sw:
+                btn_icon = ":material/light_mode:" if st.session_state["ui_mode"] == "ui1" else ":material/dark_mode:"
+                st.button("", icon=btn_icon, key="btn_switch_ui", on_click=toggle_ui_mode, help=t["next_label"], width="stretch")
 
         st.markdown(f"""
         <div style="margin-top: 10px;">
