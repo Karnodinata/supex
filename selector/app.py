@@ -18,7 +18,7 @@ MAX_TABLE_OPTIONS = 500
 MAX_EXPORT_TABLES = 2500
 
 st.set_page_config(
-    page_title="Selector & Exporter Data Statistik BPS — SUPEX",
+    page_title="Selector & Exporter Data Badan Pusat Statistik — SUPEX",
     page_icon=LOGO_PNG if os.path.exists(LOGO_PNG) else None,
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -553,7 +553,7 @@ div.st-key-btn_switch_ui button:active {{
     .st-key-card_header,
     .st-key-card_wilayah,
     .st-key-card_filter {{
-        padding: 14px !important;
+        padding: 16px 16px 20px 16px !important;
         margin-bottom: 14px !important;
     }}
 
@@ -618,25 +618,22 @@ if os.path.exists(LOGO_WEBP):
     )
 
 with st.container(border=True, key="card_header"):
-    hdr_left, hdr_right = st.columns([7, 3], vertical_alignment="top")
+    hdr_left, hdr_right = st.columns([7, 3], vertical_alignment="center")
     with hdr_left:
         st.markdown(f"""
-        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px;">
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 4px;">
             <span class="brutal-badge">
                 <span class="material-symbols-outlined" style="font-size: 15px;">analytics</span>
                 <span>SUPEX // BPS DATA SELECTOR</span>
             </span>
             <div>
-                <h1 class="font-headline" style="font-size: 24px; font-weight: 700; margin: 0; color: {t["on_card"]}; line-height: 1.3;">
-                    Selector &amp; Exporter Data Statistik BPS
+                <h1 class="font-headline" style="font-size: 24px; font-weight: 700; margin: 0; color: {t["on_card"]}; line-height: 1.25;">
+                    Selector &amp; Exporter Data Badan Pusat Statistik
                 </h1>
-                <svg width="240" height="10" viewBox="0 0 240 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top: 4px;">
+                <svg width="240" height="10" viewBox="0 0 240 10" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: block; margin-top: 6px;">
                     <path d="M2 7C52 2 135 9 238 4" stroke="{t["svg_stroke"]}" stroke-width="4" stroke-linecap="round"/>
                 </svg>
             </div>
-            <p style="font-size: 14px; color: {t["on_card_variant"]}; margin: 0; max-width: 640px; line-height: 1.6;">
-                Pilih wilayah hingga tingkat kecamatan, tahun, dan tabel yang dibutuhkan, lalu unduh hasilnya dalam format Excel 2D yang siap olah.
-            </p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -651,7 +648,7 @@ with st.container(border=True, key="card_header"):
                 st.button("", icon=btn_icon, key="btn_switch_ui", on_click=toggle_ui_mode, help=t["next_label"], width="stretch")
 
         st.markdown(f"""
-        <div style="margin-top: 10px;">
+        <div style="margin-top: 10px; margin-bottom: 6px;">
             <div class="engine-card">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <span class="material-symbols-outlined" style="font-size: 22px; color: {t["engine_icon"]};">database</span>
